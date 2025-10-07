@@ -132,8 +132,7 @@ function blasius(ηmax=10, N=30, itermax=40, ϵProfile=1e-6, ϵBC=1e-6)
     println("iter     error            convergence of h(η→∞)")
     println("-----------------------------------------------")
 
-    #while ϵProfile<=errorProfile && ϵBC<=errorBC && iter<itermax
-    while ϵProfile<=errorProfile && iter<itermax
+    while (ϵProfile <= errorProfile || ϵBC <= errorBC) && iter < itermax
         A = [ 2/Δη² + p[i]/(2*Δη) for i=1:N+1]
         B = [-4/Δη²  for i=1:N+1]
         C = [ 2/Δη² - p[i]/(2*Δη) for i=1:N+1]
